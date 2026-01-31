@@ -1,0 +1,165 @@
+{
+  "name": "literature-suggestion",
+  "displayName": "Literature Suggestion",
+  "description": "Intelligent literature reference suggestions for academic writing",
+  "version": "0.1.0",
+  "publisher": "academic-tools",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:latex",
+    "onLanguage:markdown",
+    "onLanguage:plaintext",
+    "onCommand:literature-suggestion.analyzeSelection",
+    "onCommand:literature-suggestion.exportBibtex",
+    "onCommand:literature-suggestion.openPanel"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "literature-suggestion.analyzeSelection",
+        "title": "Literature: Get suggestions for selected text"
+      },
+      {
+        "command": "literature-suggestion.analyzeDocument",
+        "title": "Literature: Analyze entire document"
+      },
+      {
+        "command": "literature-suggestion.exportBibtex",
+        "title": "Literature: Export BibTeX for all references"
+      },
+      {
+        "command": "literature-suggestion.openPanel",
+        "title": "Literature: Open suggestion panel"
+      },
+      {
+        "command": "literature-suggestion.refreshSession",
+        "title": "Literature: Refresh session context"
+      },
+      {
+        "command": "literature-suggestion.clearCache",
+        "title": "Literature: Clear local cache"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "literature-suggestion.analyzeSelection",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "literature-suggestion.analyzeSelection",
+          "group": "literature",
+          "when": "editorTextFocus"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "literature-suggestion.analyzeSelection",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "literature-suggestion.exportBibtex"
+        },
+        {
+          "command": "literature-suggestion.openPanel"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Literature Suggestion",
+      "properties": {
+        "literatureSuggestion.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:3001",
+          "description": "URL of the literature suggestion server"
+        },
+        "literatureSuggestion.autoAnalyze": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically analyze text as you type"
+        },
+        "literatureSuggestion.analysisInterval": {
+          "type": "number",
+          "default": 3000,
+          "description": "Milliseconds between automatic analyses"
+        },
+        "literatureSuggestion.maxSuggestions": {
+          "type": "number",
+          "default": 5,
+          "description": "Maximum number of suggestions to show"
+        },
+        "literatureSuggestion.citationStyle": {
+          "type": "string",
+          "enum": [
+            "\\cite{}",
+            "\\citeauthor{}",
+            "\\citet{}",
+            "\\citep{}"
+          ],
+          "default": "\\cite{}",
+          "description": "Default LaTeX citation command"
+        },
+        "literatureSuggestion.preferredVenues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Preferred publication venues (e.g., NeurIPS, ACL)"
+        },
+        "literatureSuggestion.excludedVenues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Excluded publication venues"
+        },
+        "literatureSuggestion.embeddingProvider": {
+          "type": "string",
+          "enum": [
+            "sentence-transformers",
+            "openai",
+            "mock"
+          ],
+          "default": "sentence-transformers",
+          "description": "Embedding provider for semantic search"
+        },
+        "literatureSuggestion.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API key (if using OpenAI embeddings)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.30",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.2.2"
+  },
+  "dependencies": {
+    "axios": "^1.13.4"
+  }
+}
